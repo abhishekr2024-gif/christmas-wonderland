@@ -4,357 +4,625 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Wonderland</title>
+<title>Christmas Wonderland | Explore the Magic</title>
 <style>
-:root{--gold:#ffd66b;--red:#e63946;--green:#087f5b}
+:root {
+  --gold:#ffd166;
+  --red:#e63946;
+  --green:#087f5b;
+  --navy:#071b2b;
+  --panel:#123449;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#071b2b;color:white;overflow-x:hidden}
-header{text-align:center;padding:30px 12px;background:linear-gradient(135deg,#082b36,#153b59,#541b35)}
-header h1{font-size:clamp(30px,7vw,55px);color:var(--gold);margin:10px}
-header p{color:#e7f5ff}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;background:#102b3b;position:sticky;top:0;z-index:5}
-button,select,input{font:inherit}
-nav button,.btn{border:0;border-radius:20px;padding:10px 14px;background:#e63946;color:white;cursor:pointer}
-nav button:hover,.btn:hover{background:#ffb703;color:#152333}
-section{display:none;padding:25px 14px;max-width:1050px;margin:auto;min-height:70vh}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:linear-gradient(140deg,#071b2b,#102e43,#241b38);
+  overflow-x:hidden;
+}
+header{
+  text-align:center;
+  padding:35px 12px;
+  background:linear-gradient(135deg,#073b32,#123d5b,#641d39);
+}
+header h1{
+  color:var(--gold);
+  font-size:clamp(30px,7vw,55px);
+  margin:12px 0;
+}
+header p{color:#e5f4ff}
+nav{
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
+  padding:12px 6px;
+  background:#102b3b;
+}
+button{
+  font:inherit;
+  cursor:pointer;
+}
+nav button,.btn{
+  border:0;
+  border-radius:20px;
+  padding:11px 15px;
+  background:#e63946;
+  color:white;
+  margin:3px;
+}
+nav button:hover,.btn:hover{
+  background:#ffbd59;
+  color:#172b3b;
+}
+section{
+  display:none;
+  max-width:1100px;
+  min-height:70vh;
+  margin:auto;
+  padding:25px 14px;
+}
 section.active{display:block}
-h2{color:var(--gold);text-align:center}
-.panel{background:#123449;border:1px solid #456477;border-radius:18px;padding:18px;margin:15px 0}
-.tree-area{position:relative;min-height:430px;display:flex;justify-content:center;align-items:center;overflow:hidden;background:linear-gradient(#092b45,#071b2b);border-radius:18px}
-.tree{position:relative;width:270px;height:350px}
-.layer{position:absolute;width:0;height:0;border-left:135px solid transparent;border-right:135px solid transparent;border-bottom:115px solid #07804d;filter:drop-shadow(0 4px 5px #001)}
+h2{
+  color:var(--gold);
+  text-align:center;
+}
+h3{color:#ffe5a1}
+p{line-height:1.6}
+.panel,.card{
+  background:rgba(18,52,73,.95);
+  border:1px solid #49677b;
+  border-radius:17px;
+  padding:17px;
+  margin:12px 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px;
+}
+.big{
+  font-size:45px;
+  text-align:center;
+}
+input,select,textarea{
+  font:inherit;
+  padding:11px;
+  border-radius:9px;
+  border:1px solid #a6bdc9;
+  background:white;
+  color:#152b3b;
+  max-width:100%;
+  width:100%;
+  margin:5px 0;
+}
+textarea{min-height:80px;resize:vertical}
+.center{text-align:center}
+.muted{color:#c5d6e1;font-size:13px}
+.tree-area{
+  position:relative;
+  min-height:440px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(#123c58,#071b2b);
+  border-radius:18px;
+  overflow:hidden;
+  touch-action:pan-y;
+}
+.tree{
+  position:relative;
+  width:270px;
+  height:350px;
+  flex-shrink:0;
+}
+.layer{
+  position:absolute;
+  width:0;
+  height:0;
+  border-left:135px solid transparent;
+  border-right:135px solid transparent;
+  border-bottom:115px solid #07804d;
+  filter:drop-shadow(0 4px 5px #001);
+}
 .layer.one{top:35px;left:0}
-.layer.two{top:110px;left:0;border-left-width:110px;border-right-width:110px;left:25px;border-bottom-width:105px;border-bottom-color:#0a9659}
-.layer.three{top:180px;left:0;border-left-width:85px;border-right-width:85px;left:50px;border-bottom-width:100px;border-bottom-color:#087544}
-.trunk{position:absolute;top:278px;left:115px;width:40px;height:65px;background:#84502b;border-radius:5px}
-.star{position:absolute;top:0;left:112px;color:var(--gold);font-size:48px;text-shadow:0 0 20px gold;z-index:2}
-.ornament{position:absolute;z-index:3;border-radius:50%;width:20px;height:20px;border:2px solid #fff8;box-shadow:0 0 10px currentColor;cursor:pointer}
-.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px}
-input,select{padding:10px;border-radius:9px;border:1px solid #9bb;background:#fff;color:#172b3b;max-width:100%}
-.card{background:#173d50;padding:16px;border-radius:14px;margin:10px 0;border:1px solid #446477}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.big{font-size:48px;text-align:center}
-.country{cursor:pointer;text-align:center}
-.country:hover{outline:2px solid var(--gold)}
-footer{text-align:center;padding:25px;color:#b8d0df}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:8}
-.snowflake{position:fixed;top:-15px;color:white;animation:fall linear infinite;pointer-events:none}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.message{color:#bce8d6}
-#historyText{line-height:1.7}
-a{color:#ffdc80}
+.layer.two{
+  top:110px;left:25px;
+  border-left-width:110px;
+  border-right-width:110px;
+  border-bottom-width:105px;
+  border-bottom-color:#0a9659;
+}
+.layer.three{
+  top:180px;left:50px;
+  border-left-width:85px;
+  border-right-width:85px;
+  border-bottom-width:100px;
+  border-bottom-color:#087544;
+}
+.trunk{
+  position:absolute;
+  top:278px;
+  left:115px;
+  width:40px;
+  height:65px;
+  background:#84502b;
+  border-radius:5px;
+}
+.tree-star{
+  position:absolute;
+  top:0;
+  left:112px;
+  font-size:45px;
+  z-index:3;
+  filter:drop-shadow(0 0 12px gold);
+}
+.tree-decoration{
+  position:absolute;
+  z-index:5;
+  font-size:27px;
+  cursor:grab;
+  user-select:none;
+  touch-action:none;
+  filter:drop-shadow(0 0 5px gold);
+}
+.tree-decoration:active{cursor:grabbing}
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  margin:12px 0;
+}
+.palette{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+}
+.palette button{
+  border:2px solid white;
+  border-radius:12px;
+  padding:9px;
+  background:#173d50;
+  color:white;
+}
+.country{
+  text-align:center;
+  cursor:pointer;
+}
+.country:hover{border-color:var(--gold)}
+.timeline{border-left:3px solid var(--gold);margin-left:12px;padding-left:16px}
+.timeline .card{position:relative}
+.timeline .card:before{
+  content:"";
+  position:absolute;
+  left:-25px;
+  top:20px;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:var(--gold);
+}
+.answer{
+  width:100%;
+  padding:13px;
+  border:1px solid #8ba4b4;
+  border-radius:12px;
+  background:#1b455b;
+  color:white;
+  text-align:left;
+  margin:5px 0;
+}
+.answer:disabled{opacity:1}
+.answer.correct{background:#146b43;border-color:#65e2a0}
+.answer.wrong{background:#8d2734;border-color:#ff9aa5}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#b8d0df;
+}
+#snow{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:8;
+}
+.snowflake{
+  position:fixed;
+  top:-20px;
+  color:white;
+  animation:fall linear forwards;
+  pointer-events:none;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+@keyframes blink{
+  from{opacity:.25}
+  to{opacity:1}
+}
+@keyframes glow{
+  from{filter:drop-shadow(0 0 2px white)}
+  to{filter:drop-shadow(0 0 12px gold)}
+}
+@media(max-width:500px){
+  nav button{padding:9px 10px;font-size:12px}
+  section{padding:18px 10px}
+  .tree-area{min-height:400px}
+}
 </style>
 </head>
 <body>
-<canvas id="snow"></canvas>
 
 <header>
-<div style="font-size:40px">🎄 ✨ 🎅 ✨ 🎄</div>
-<h1>CHRISTMAS WONDERLAND</h1>
-<p>Create • Explore • Learn • Celebrate</p>
-<p id="welcome">Welcome to your magical Christmas world!</p>
+  <div style="font-size:42px">🎄 ✨ 🎅 ✨ 🎄</div>
+  <h1>CHRISTMAS WONDERLAND</h1>
+  <p>Create • Explore • Learn • Celebrate</p>
+  <p id="welcome">Welcome to your magical Christmas world!</p>
 </header>
 
 <nav>
-<button onclick="show('home')">🏠 Home</button>
-<button onclick="show('studio')">🎄 Tree Studio</button>
-<button onclick="show('world')">🌍 World</button>
-<button onclick="show('history')">📜 History</button>
-<button onclick="show('quiz')">🧠 Quiz</button>
-<button onclick="show('gifts')">🎁 Gifts</button>
-<button onclick="show('wishes')">💖 Wishes</button>
-<button onclick="show('card')">💌 Greeting</button>
+  <button onclick="showSection('home')">🏠 Home</button>
+  <button onclick="showSection('studio')">🎄 Tree Studio</button>
+  <button onclick="showSection('world')">🌍 World</button>
+  <button onclick="showSection('history')">📜 History</button>
+  <button onclick="showSection('quiz')">🧠 Quiz</button>
+  <button onclick="showSection('gifts')">🎁 Gifts</button>
+  <button onclick="showSection('wishes')">💖 Wishes</button>
+  <button onclick="showSection('card')">💌 Greeting</button>
 </nav>
 
 <section id="home" class="active">
-<div class="panel" style="text-align:center">
-<h2>Welcome to Christmas Wonderland!</h2>
-<div class="big">🎄🌟🎁</div>
-<p>Step into a magical Christmas experience. Decorate your own tree, explore traditions from around the world, discover history and spread happiness!</p>
-<input id="visitor" placeholder="Enter your name">
-<button class="btn" onclick="welcomeUser()">Enter Wonderland</button>
-</div>
-<div class="grid">
-<div class="card"><div class="big">🎄</div><h3>Tree Studio</h3><p>Create your own Christmas tree.</p><button class="btn" onclick="show('studio')">Explore</button></div>
-<div class="card"><div class="big">🌍</div><h3>World Traditions</h3><p>Discover celebrations around the world.</p><button class="btn" onclick="show('world')">Explore</button></div>
-<div class="card"><div class="big">📜</div><h3>Christmas History</h3><p>Travel through Christmas history.</p><button class="btn" onclick="show('history')">Explore</button></div>
-<div class="card"><div class="big">🎁</div><h3>Mystery Gifts</h3><p>Discover festive surprises.</p><button class="btn" onclick="show('gifts')">Explore</button></div>
-</div>
+  <div class="panel center">
+    <h2>Welcome to Christmas Wonderland!</h2>
+    <div class="big">🎄🌟🎁</div>
+    <p>Enter a magical world of creativity, Christmas traditions, history, games and happiness!</p>
+    <input id="visitor" placeholder="Enter your name">
+    <button class="btn" onclick="welcomeUser()">Enter Wonderland</button>
+  </div>
+  <div class="grid">
+    <div class="card center">
+      <div class="big">🎄</div>
+      <h3>Tree Studio</h3>
+      <p>Design your own Christmas tree.</p>
+      <button class="btn" onclick="showSection('studio')">Explore</button>
+    </div>
+    <div class="card center">
+      <div class="big">🌍</div>
+      <h3>World Traditions</h3>
+      <p>Discover celebrations worldwide.</p>
+      <button class="btn" onclick="showSection('world')">Explore</button>
+    </div>
+    <div class="card center">
+      <div class="big">📜</div>
+      <h3>Christmas History</h3>
+      <p>Explore the history of Christmas.</p>
+      <button class="btn" onclick="showSection('history')">Explore</button>
+    </div>
+    <div class="card center">
+      <div class="big">🧠</div>
+      <h3>Knowledge Challenge</h3>
+      <p>Test your Christmas knowledge.</p>
+      <button class="btn" onclick="showSection('quiz')">Play</button>
+    </div>
+  </div>
 </section>
 
 <section id="studio">
-<h2>🎄 Create Your Christmas Tree</h2>
-<p style="text-align:center">Decorate your tree and make it uniquely yours!</p>
-<div class="tree-area" id="treeArea">
-<div class="tree" id="tree">
-<div class="star">★</div>
-<div class="layer one"></div><div class="layer two"></div><div class="layer three"></div>
-<div class="trunk"></div>
-</div>
-</div>
-<div class="panel">
-<h3>Decoration Studio</h3>
-<div class="controls">
-<button class="btn" onclick="addOrnament('red')">🔴 Red</button>
-<button class="btn" onclick="addOrnament('gold')">🟡 Gold</button>
-<button class="btn" onclick="addOrnament('blue')">🔵 Blue</button>
-<button class="btn" onclick="addOrnament('hotpink')">💗 Pink</button>
-<button class="btn" onclick="addStar()">⭐ Star</button>
-<button class="btn" onclick="resetTree()">Reset Tree</button>
-</div>
-<div class="controls">
-<label>Light mode
-<select id="lightMode" onchange="changeLights()">
-<option value="none">Lights off</option>
-<option value="blink">Blinking</option>
-<option value="glow">Glowing</option>
-<option value="rainbow">Rainbow</option>
-</select></label>
-<label>Tree colour
-<select onchange="changeTree(this.value)">
-<option value="#07804d">Green</option>
-<option value="#087a70">Teal</option>
-<option value="#245c9a">Blue</option>
-<option value="#a32943">Red</option>
-</select></label>
-</div>
-<p style="text-align:center">Tip: Tap a decoration on the tree to remove it.</p>
-</div>
+  <h2>🎄 Christmas Tree Decoration Studio</h2>
+  <p class="center">Choose your decorations and drag them anywhere on your tree!</p>
+
+  <div class="tree-area">
+    <div class="tree" id="tree">
+      <div class="tree-star">⭐</div>
+      <div class="layer one"></div>
+      <div class="layer two"></div>
+      <div class="layer three"></div>
+      <div class="trunk"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 class="center">✨ Decoration Collection</h3>
+    <div class="palette">
+      <button onclick="addDecoration('🔔')">🔔 Bell</button>
+      <button onclick="addDecoration('🎀')">🎀 Ribbon</button>
+      <button onclick="addDecoration('🍬')">🍬 Candy Cane</button>
+      <button onclick="addDecoration('🎁')">🎁 Gift</button>
+      <button onclick="addDecoration('❄️')">❄️ Snowflake</button>
+      <button onclick="addDecoration('🧦')">🧦 Stocking</button>
+      <button onclick="addDecoration('🧸')">🧸 Teddy</button>
+      <button onclick="addDecoration('🍭')">🍭 Lollipop</button>
+      <button onclick="addDecoration('⭐')">⭐ Star</button>
+      <button onclick="addDecoration('🕯️')">🕯️ Candle</button>
+      <button onclick="addDecoration('🍪')">🍪 Cookie</button>
+      <button onclick="addDecoration('🦌')">🦌 Reindeer</button>
+      <button onclick="addDecoration('❤️')">❤️ Heart</button>
+      <button onclick="addDecoration('🪅')">🪅 Ornament</button>
+    </div>
+
+    <h3 class="center">🎨 Colourful Baubles</h3>
+    <div class="controls">
+      <button class="btn" onclick="addBauble('#ff3333')">🔴 Red</button>
+      <button class="btn" onclick="addBauble('#ffd166')">🟡 Gold</button>
+      <button class="btn" onclick="addBauble('#3399ff')">🔵 Blue</button>
+      <button class="btn" onclick="addBauble('#ff69b4')">💗 Pink</button>
+      <button class="btn" onclick="addBauble('#ffffff')">⚪ White</button>
+      <button class="btn" onclick="addBauble('#a855f7')">🟣 Purple</button>
+    </div>
+
+    <h3 class="center">💡 Tree Lighting</h3>
+    <div class="controls">
+      <select id="lightMode" onchange="changeLights()">
+        <option value="none">Lights Off</option>
+        <option value="blink">Blinking Lights</option>
+        <option value="glow">Glowing Lights</option>
+      </select>
+      <select onchange="changeTree(this.value)">
+        <option value="#07804d">Green Tree</option>
+        <option value="#087a70">Teal Tree</option>
+        <option value="#245c9a">Blue Tree</option>
+        <option value="#a32943">Red Tree</option>
+      </select>
+      <button class="btn" onclick="resetTree()">Reset Tree</button>
+    </div>
+    <p class="muted center">Tip: Drag a decoration to reposition it. Tap a decoration to remove it. The reset button clears all decorations.</p>
+  </div>
 </section>
 
 <section id="world">
-<h2>🌍 Christmas Around the World</h2>
-<p style="text-align:center">Select a country to discover its Christmas traditions.</p>
-<div class="grid" id="countryGrid"></div>
-<div class="panel" id="countryInfo"><h3>Choose a country above!</h3><p>Discover its traditions, food and celebrations.</p></div>
+  <h2>🌍 Christmas Around the World</h2>
+  <p class="center">Choose a country to discover its traditions, food and celebrations.</p>
+  <div class="grid" id="countryGrid"></div>
+  <div class="panel" id="countryInfo">
+    <h3>Choose a country above!</h3>
+    <p>Discover the magic of Christmas around the world.</p>
+  </div>
 </section>
 
 <section id="history">
-<h2>📜 A Journey Through Christmas History</h2>
-<p style="text-align:center">Explore important milestones and traditions.</p>
-<div id="historyText"></div>
+  <h2>📜 Global Christmas History</h2>
+  <p class="center">Explore important milestones in the development of Christmas traditions.</p>
+  <div class="timeline" id="historyTimeline"></div>
+  <div class="panel">
+    <h3>Did you know?</h3>
+    <p>Christmas traditions developed over many centuries. Different countries and communities have contributed their own customs, food, music and decorations.</p>
+  </div>
 </section>
 
 <section id="quiz">
-<h2>🧠 Christmas Knowledge Challenge</h2>
-<div class="panel" id="quizBox">
-<p id="questionCount">Question 1 of 8</p>
-<h3 id="question">Ready to test your Christmas knowledge?</h3>
-<div id="answers" class="grid"></div>
-<p id="feedback"></p>
-<button class="btn" id="nextQuestion" onclick="nextQ()" style="display:none">Next Question</button>
-<p id="score"></p>
-</div>
+  <h2>🧠 Christmas Knowledge Challenge</h2>
+  <div class="panel">
+    <div class="controls">
+      <span id="questionCount">Question 1</span>
+      <span id="score">Score: 0</span>
+    </div>
+    <div id="quizContent">
+      <h3 id="question">Ready to test your Christmas knowledge?</h3>
+      <div id="answers"></div>
+      <p id="feedback"></p>
+      <button class="btn" id="nextQuestion" onclick="nextQuestion()" style="display:none">Next Question</button>
+    </div>
+    <div id="quizResult" style="display:none" class="center">
+      <div class="big">🏆🎄</div>
+      <h3>Quiz Completed!</h3>
+      <h2 id="finalScore"></h2>
+      <p id="resultMessage"></p>
+      <button class="btn" onclick="startQuiz()">Play Again</button>
+    </div>
+  </div>
 </section>
 
 <section id="gifts">
-<h2>🎁 Mystery Christmas Gifts</h2>
-<p style="text-align:center">Choose a gift box and reveal a surprise!</p>
-<div class="grid">
-<div class="card" style="text-align:center"><div class="big">🎁</div><button class="btn" onclick="openGift(0)">Open Gift 1</button></div>
-<div class="card" style="text-align:center"><div class="big">🎁</div><button class="btn" onclick="openGift(1)">Open Gift 2</button></div>
-<div class="card" style="text-align:center"><div class="big">🎁</div><button class="btn" onclick="openGift(2)">Open Gift 3</button></div>
-<div class="card" style="text-align:center"><div class="big">🎁</div><button class="btn" onclick="openGift(3)">Open Gift 4</button></div>
-</div>
-<div class="panel" id="giftMessage" style="text-align:center">Your surprise is waiting! 🎅</div>
+  <h2>🎁 Mystery Christmas Gifts</h2>
+  <p class="center">Choose a mystery box and reveal your surprise!</p>
+  <div class="grid">
+    <div class="card center">
+      <div class="big">🎁</div>
+      <button class="btn" onclick="openGift(0)">Open Gift 1</button>
+    </div>
+    <div class="card center">
+      <div class="big">🎁</div>
+      <button class="btn" onclick="openGift(1)">Open Gift 2</button>
+    </div>
+    <div class="card center">
+      <div class="big">🎁</div>
+      <button class="btn" onclick="openGift(2)">Open Gift 3</button>
+    </div>
+    <div class="card center">
+      <div class="big">🎁</div>
+      <button class="btn" onclick="openGift(3)">Open Gift 4</button>
+    </div>
+  </div>
+  <div class="panel center" id="giftMessage">Your surprise is waiting! 🎅</div>
 </section>
 
 <section id="wishes">
-<h2>💖 The Christmas Wish Tree</h2>
-<p style="text-align:center">Share a wish filled with hope, love and kindness.</p>
-<div class="panel">
-<input id="wishName" placeholder="Your name">
-<input id="wishText" placeholder="Write your Christmas wish">
-<button class="btn" onclick="addWish()">Add My Wish ✨</button>
-</div>
-<div class="panel"><h3>✨ Wishes of Hope</h3><div id="wishList"></div></div>
-<p class="message">Your wishes are saved in this browser on this device. They are not automatically shared with other visitors.</p>
+  <h2>💖 The Christmas Wish Tree</h2>
+  <p class="center">Share a wish filled with hope, love and kindness.</p>
+  <div class="panel">
+    <input id="wishName" placeholder="Your name" maxlength="35">
+    <textarea id="wishText" placeholder="Write your Christmas wish..." maxlength="180"></textarea>
+    <button class="btn" onclick="addWish()">Add My Wish ✨</button>
+  </div>
+  <div class="panel">
+    <h3>✨ Wishes of Hope</h3>
+    <div id="wishList"></div>
+  </div>
+  <p class="muted">Wishes are saved in this browser on this device. They are not automatically shared with other visitors.</p>
 </section>
 
 <section id="card">
-<h2>💌 Create Your Christmas Greeting Card</h2>
-<div class="panel" style="text-align:center">
-<input id="cardName" placeholder="Enter your name">
-<input id="cardMessage" placeholder="Your Christmas message" value="Wishing you joy, peace and happiness!">
-<div id="cardPreview" style="background:linear-gradient(135deg,#0b593f,#173e62);padding:30px;border-radius:15px;margin:20px 0">
-<div style="font-size:45px">🎄✨🎁</div>
-<h2>Merry Christmas!</h2>
-<h3 id="previewName">From Your Friend</h3>
-<p id="previewMessage">Wishing you joy, peace and happiness!</p>
-</div>
-<button class="btn" onclick="updateCard()">Preview Card</button>
-<button class="btn" onclick="downloadCard()">Download Card</button>
-</div>
+  <h2>💌 Create Your Christmas Greeting Card</h2>
+  <div class="panel center">
+    <input id="cardName" placeholder="Enter your name" maxlength="35">
+    <textarea id="cardMessage" maxlength="150">Wishing you joy, peace and happiness!</textarea>
+    <div id="cardPreview" style="background:linear-gradient(135deg,#07583d,#173e62);padding:28px;border:3px solid #ffd166;border-radius:15px;margin:20px 0">
+      <div style="font-size:45px">🎄✨🎁</div>
+      <h2>Merry Christmas!</h2>
+      <h3 id="previewName">From Your Friend</h3>
+      <p id="previewMessage">Wishing you joy, peace and happiness!</p>
+      <div style="font-size:35px">❄️ ⭐ ❄️</div>
+    </div>
+    <button class="btn" onclick="updateCard()">Preview Card</button>
+    <button class="btn" onclick="downloadCard()">Download Greeting Card</button>
+  </div>
 </section>
 
 <footer>
-<p>🎄 CHRISTMAS WONDERLAND 🎄</p>
-<p>Created with creativity, technology and Christmas spirit.</p>
-<p>Spread love. Share joy. Celebrate together. ❤️</p>
+  <p>🎄 CHRISTMAS WONDERLAND 🎄</p>
+  <p>Created with creativity, technology and Christmas spirit.</p>
+  <p>Spread Love • Share Joy • Celebrate Together ❤️</p>
 </footer>
 
 <script>
-function show(id){
-document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo(0,0);
+function showSection(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
 }
+
 function welcomeUser(){
-let n=document.getElementById('visitor').value.trim();
-if(n){document.getElementById('welcome').textContent='Merry Christmas, '+n+'! Welcome to Wonderland!';}
+  const name=document.getElementById('visitor').value.trim();
+  if(name){
+    document.getElementById('welcome').textContent='Merry Christmas, '+name+'! Welcome to Wonderland!';
+  }else{
+    alert('Please enter your name!');
+  }
 }
-let ornamentCount=0;
-function addOrnament(color){
-let tree=document.getElementById('tree');
-let o=document.createElement('span');
-o.className='ornament';o.style.background=color;o.style.color=color;
-let positions=[[70,110],[155,110],[35,185],[105,185],[185,185],[60,245],[145,245],[105,70],[205,150],[25,150]];
-let p=positions[ornamentCount%positions.length];ornamentCount++;
-o.style.left=p[0]+'px';o.style.top=p[1]+'px';
-o.onclick=()=>o.remove();tree.appendChild(o);
+
+/* TREE DECORATION STUDIO */
+let decorationCount=0;
+
+function createDecoration(symbol,color){
+  const tree=document.getElementById('tree');
+  const item=document.createElement('span');
+  item.className='tree-decoration';
+  item.textContent=symbol;
+
+  const positions=[
+    [65,90],[160,90],[25,145],[110,145],[205,145],
+    [50,205],[145,205],[95,260],[190,250],[110,110],
+    [35,180],[170,180],[115,235],[210,215]
+  ];
+  const p=positions[decorationCount%positions.length];
+  decorationCount++;
+
+  item.style.left=p[0]+'px';
+  item.style.top=p[1]+'px';
+  if(color)item.style.color=color;
+
+  let moved=false;
+  let startX=0,startY=0,originalX=0,originalY=0;
+
+  item.addEventListener('pointerdown',function(e){
+    e.preventDefault();
+    moved=false;
+    startX=e.clientX;
+    startY=e.clientY;
+    originalX=parseFloat(item.style.left)||0;
+    originalY=parseFloat(item.style.top)||0;
+    item.setPointerCapture(e.pointerId);
+  });
+
+  item.addEventListener('pointermove',function(e){
+    if(!item.hasPointerCapture(e.pointerId))return;
+    const dx=e.clientX-startX;
+    const dy=e.clientY-startY;
+    if(Math.abs(dx)+Math.abs(dy)>5)moved=true;
+    if(moved){
+      const maxX=tree.clientWidth-item.offsetWidth;
+      const maxY=tree.clientHeight-item.offsetHeight;
+      item.style.left=Math.max(0,Math.min(maxX,originalX+dx))+'px';
+      item.style.top=Math.max(0,Math.min(maxY,originalY+dy))+'px';
+    }
+  });
+
+  item.addEventListener('pointerup',function(){
+    if(!moved){
+      item.remove();
+    }
+  });
+
+  tree.appendChild(item);
 }
-function addStar(){
-let s=document.createElement('span');s.textContent='⭐';s.style.cssText='position:absolute;top:0;left:112px;font-size:25px;z-index:4;cursor:pointer';
-s.onclick=()=>s.remove();document.getElementById('tree').appendChild(s);
-}
+
+function addDecoration(symbol){createDecoration(symbol)}
+function addBauble(color){createDecoration('●',color)}
+
 function resetTree(){
-document.querySelectorAll('#tree .ornament,#tree span:not(.star)').forEach(x=>x.remove());ornamentCount=0;
+  document.querySelectorAll('#tree .tree-decoration').forEach(x=>x.remove());
+  decorationCount=0;
 }
-function changeTree(c){document.querySelectorAll('.layer').forEach(x=>x.style.borderBottomColor=c)}
+
+function changeTree(color){
+  document.querySelectorAll('.layer').forEach(x=>x.style.borderBottomColor=color);
+}
+
 function changeLights(){
-let mode=document.getElementById('lightMode').value;
-document.querySelectorAll('.ornament').forEach((o,i)=>{
-o.style.animation=mode==='blink'?'blink .7s infinite alternate':mode==='glow'?'glow 1s infinite alternate':'none';
-if(mode==='rainbow')o.style.background=['red','gold','blue','hotpink','lime'][i%5];
-});
+  const mode=document.getElementById('lightMode').value;
+  document.querySelectorAll('.tree-decoration').forEach((item,i)=>{
+    item.style.animation='none';
+    if(mode==='blink')item.style.animation='blink .8s infinite alternate';
+    if(mode==='glow')item.style.animation='glow 1.2s infinite alternate';
+  });
 }
-let style=document.createElement('style');
-style.textContent='@keyframes blink{from{opacity:.2}to{opacity:1}}@keyframes glow{from{box-shadow:0 0 2px white}to{box-shadow:0 0 20px white}}';
-document.head.appendChild(style);
 
+/* COUNTRIES */
 const countries=[
-['🇩🇪','Germany','Germany is strongly associated with the modern Christmas tree tradition. Christmas markets and Advent calendars are popular.','Stollen and gingerbread'],
-['🇵🇭','Philippines','The Philippines is famous for its colourful parol lanterns and long Christmas season.','Bibingka and puto bumbong'],
-['🇯🇵','Japan','Christmas illuminations brighten cities. Christmas is often celebrated as a festive seasonal occasion.','Christmas cake'],
-['🇮🇳','India','Families decorate homes with stars, cribs and lights. Churches and communities hold celebrations.','Kulkuls and plum cake'],
-['🇸🇪','Sweden','Saint Lucia celebrations bring candlelit processions and songs during December.','Saffron buns'],
-['🇲🇽','Mexico','Las Posadas reenacts the journey of Mary and Joseph through processions and gatherings.','Tamales'],
-['🇦🇺','Australia','Christmas takes place during summer, with outdoor gatherings and beach celebrations.','Pavlova'],
-['🇮🇹','Italy','Nativity scenes are an important Christmas tradition in many communities.','Panettone'],
-['🇺🇸','United States','Homes are decorated with lights, trees and stockings. Many communities exchange gifts.','Gingerbread cookies'],
-['🇫🇮','Finland','Rovaniemi in Lapland is popularly associated with Santa Claus tourism.','Rice porridge']
+  {flag:'🇩🇪',name:'Germany',tradition:'Germany is strongly associated with the development of the modern Christmas tree tradition. Christmas markets and Advent calendars are popular.',food:'Stollen and gingerbread'},
+  {flag:'🇵🇭',name:'Philippines',tradition:'The Philippines is famous for colourful parol lanterns and an especially long Christmas season.',food:'Bibingka and puto bumbong'},
+  {flag:'🇯🇵',name:'Japan',tradition:'Christmas illuminations brighten cities. Christmas is often celebrated as a festive seasonal occasion.',food:'Christmas cake'},
+  {flag:'🇮🇳',name:'India',tradition:'Many communities decorate homes with stars, cribs and lights. Churches and families celebrate with music and gatherings.',food:'Kulkuls and plum cake'},
+  {flag:'🇸🇪',name:'Sweden',tradition:'Saint Lucia celebrations include candlelit processions and traditional songs during December.',food:'Saffron buns'},
+  {flag:'🇲🇽',name:'Mexico',tradition:'Las Posadas commemorates the journey of Mary and Joseph through processions and community gatherings.',food:'Tamales'},
+  {flag:'🇦🇺',name:'Australia',tradition:'Christmas takes place during summer, with outdoor gatherings, barbecues and beach celebrations.',food:'Pavlova'},
+  {flag:'🇮🇹',name:'Italy',tradition:'Nativity scenes are an important Christmas tradition in many Italian communities.',food:'Panettone'},
+  {flag:'🇺🇸',name:'United States',tradition:'Homes are decorated with Christmas trees, lights and stockings. Gift exchanges and community events are popular.',food:'Gingerbread cookies'},
+  {flag:'🇫🇮',name:'Finland',tradition:'Christmas sauna traditions and family celebrations are popular. Rovaniemi is widely associated with Santa Claus tourism.',food:'Rice porridge'}
 ];
-let cg=document.getElementById('countryGrid');
-countries.forEach((c,i)=>{
-let d=document.createElement('div');d.className='card country';
-d.innerHTML='<div class="big">'+c[0]+'</div><h3>'+c[1]+'</h3><button class="btn">Explore</button>';
-d.onclick=()=>{document.getElementById('countryInfo').innerHTML='<h3>'+c[0]+' '+c[1]+'</h3><p>'+c[2]+'</p><p><b>Traditional food:</b> '+c[3]+'</p>';};
-cg.appendChild(d);
+
+const countryGrid=document.getElementById('countryGrid');
+
+countries.forEach(country=>{
+  const card=document.createElement('div');
+  card.className='card country';
+  const flag=document.createElement('div');
+  flag.className='big';
+  flag.textContent=country.flag;
+  const title=document.createElement('h3');
+  title.textContent=country.name;
+  const button=document.createElement('button');
+  button.className='btn';
+  button.textContent='Explore';
+  card.append(flag,title,button);
+  card.onclick=()=>showCountry(country);
+  countryGrid.appendChild(card);
 });
 
+function showCountry(country){
+  const box=document.getElementById('countryInfo');
+  box.replaceChildren();
+  const title=document.createElement('h3');
+  title.textContent=country.flag+' '+country.name;
+  const p=document.createElement('p');
+  p.textContent=country.tradition;
+  const food=document.createElement('p');
+  food.textContent='Traditional food: '+country.food;
+  box.append(title,p,food);
+}
+
+/* HISTORY TIMELINE */
 const events=[
-['4th century','Early Christmas celebrations','December 25 became widely established as the date for celebrating the Nativity in the Western Christian tradition.'],
-['Middle Ages','Christmas customs develop','Religious services, feasting, music and community traditions became part of Christmas celebrations in many regions.'],
-['16th century','Christmas tree traditions','Evergreen tree decorating traditions developed in German-speaking regions of Europe.'],
-['19th century','Christmas becomes widely celebrated','Christmas trees and family celebrations became popular in Britain and other places.'],
-['1843','Christmas card milestone','Henry Cole commissioned an early commercially produced Christmas card in Britain.'],
-['19th century','Santa Claus imagery evolves','Illustrations and popular stories helped shape the familiar modern image of Santa Claus.'],
-['Today','A global celebration','Christmas is celebrated in many different ways around the world, with religious, cultural and family traditions.']
-];
-document.getElementById('historyText').innerHTML=events.map(e=>'<div class="card"><h3>✨ '+e[0]+'</h3><h4>'+e[1]+'</h4><p>'+e[2]+'</p></div>').join('');
-
-const questions=[
-['Which country is strongly associated with the modern Christmas tree tradition?',['Germany','Japan','Brazil','Egypt'],0],
-['What is the traditional lantern of the Philippines called?',['Parol','Piñata','Koinobori','Diya'],0],
-['What is Las Posadas associated with?',['Mexico','Sweden','Australia','India'],0],
-['Which celebration is associated with candles in Sweden?',['Saint Lucia','Diwali','Hanami','Oktoberfest'],0],
-['Which plant is commonly used as Christmas decoration?',['Holly','Cactus','Lotus','Bamboo'],0],
-['What do people traditionally place at the top of a Christmas tree?',['Star','Bell','Shoe','Book'],0],
-['Which season is Christmas in Australia?',['Summer','Winter','Autumn','Spring'],0],
-['What is the name of a famous Italian Christmas sweet bread?',['Panettone','Sushi','Taco','Croissant'],0]
-];
-let qi=0,points=0,answered=false;
-function renderQ(){
-let q=questions[qi];answered=false;
-document.getElementById('questionCount').textContent='Question '+(qi+1)+' of '+questions.length;
-document.getElementById('question').textContent=q[0];
-document.getElementById('feedback').textContent='';
-document.getElementById('nextQuestion').style.display='none';
-document.getElementById('answers').innerHTML='';
-q[1].forEach((a,i)=>{
-let b=document.createElement('button');b.className='btn';b.textContent=a;b.style.margin='5px';
-b.onclick=()=>answer(i);document.getElementById('answers').appendChild(b);
-});
-}
-function answer(i){
-if(answered)return;answered=true;
-let correct=questions[qi][2]===i;
-if(correct)points++;
-document.getElementById('feedback').textContent=correct?'🎉 Correct! Great job!':'Not quite! The correct answer is '+questions[qi][1][questions[qi][2]]+'.';
-document.getElementById('score').textContent='Score: '+points;
-document.getElementById('nextQuestion').style.display='inline-block';
-}
-function nextQ(){
-qi++;
-if(qi>=questions.length){
-document.getElementById('question').textContent='🎄 Quiz completed!';
-document.getElementById('answers').innerHTML='';
-document.getElementById('feedback').textContent='Your final score: '+points+' out of '+questions.length+'. Merry Christmas!';
-document.getElementById('nextQuestion').textContent='Play Again';
-document.getElementById('nextQuestion').onclick=()=>{qi=0;points=0;document.getElementById('nextQuestion').onclick=nextQ;renderQ();};
-}else renderQ();
-}
-renderQ();
-
-const gifts=['🎅 Surprise! Santa wishes you a joyful Christmas!','🌟 You are a star! Keep spreading kindness.','🎄 A little reminder: the best gifts are love and friendship.','❄️ Christmas riddle: What falls in winter but never gets hurt? Snow!'];
-function openGift(i){document.getElementById('giftMessage').innerHTML='<div class="big">'+['🎅','🌟','🎄','❄️'][i]+'</div><h3>'+gifts[i]+'</h3>';}
-
-let wishes=JSON.parse(localStorage.getItem('cwishes')||'[]');
-function renderWishes(){
-document.getElementById('wishList').innerHTML=wishes.length?wishes.map(w=>'<div class="card">💖 <b>'+escapeHTML(w.name)+'</b>: '+escapeHTML(w.text)+'</div>').join(''):'<p>Be the first to share a wish!</p>';
-}
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function addWish(){
-let n=document.getElementById('wishName').value.trim();
-let t=document.getElementById('wishText').value.trim();
-if(!n||!t){alert('Please enter your name and wish.');return;}
-wishes.unshift({name:n,text:t});wishes=wishes.slice(0,50);
-localStorage.setItem('cwishes',JSON.stringify(wishes));
-document.getElementById('wishText').value='';renderWishes();
-}
-renderWishes();
-
-function updateCard(){
-let n=document.getElementById('cardName').value.trim()||'From Your Friend';
-let m=document.getElementById('cardMessage').value.trim()||'Wishing you joy and happiness!';
-document.getElementById('previewName').textContent=n;
-document.getElementById('previewMessage').textContent=m;
-}
-function downloadCard(){
-updateCard();
-let c=document.createElement('canvas');c.width=1000;c.height=650;
-let x=c.getContext('2d');
-let g=x.createLinearGradient(0,0,1000,650);g.addColorStop(0,'#07583d');g.addColorStop(1,'#102c59');x.fillStyle=g;x.fillRect(0,0,1000,650);
-x.strokeStyle='#ffd66b';x.lineWidth=12;x.strokeRect(20,20,960,610);
-x.textAlign='center';x.fillStyle='#fff';x.font='90px Arial';x.fillText('🎄 ✨ 🎁',500,180);
-x.fillStyle='#ffd66b';x.font='bold 70px Arial';x.fillText('Merry Christmas!',500,300);
-x.fillStyle='white';x.font='42px Arial';x.fillText(document.getElementById('previewName').textContent,500,390);
-let msg=document.getElementById('previewMessage').textContent;
-x.font='30px Arial';
-let words=msg.split(' '),line='',y=465;
-words.forEach(word=>{let test=line+word+' ';if(x.measureText(test).width>820){x.fillText(line,500,y);line=word+' ';y+=45}else line=test;});
-if(line)x.fillText(line,500,y);
-let a=document.createElement('a');a.download='Christmas-Greeting.png';a.href=c.toDataURL('image/png');a.click();
-}
-
-function makeSnow(){
-let s=document.createElement('span');s.className='snowflake';s.textContent='❄';
-s.style.left=Math.random()*100+'vw';
-s.style.fontSize=(10+Math.random()*15)+'px';
-s.style.animationDuration=(5+Math.random()*8)+'s';
-document.body.appendChild(s);setTimeout(()=>s.remove(),14000);
-}
-setInterval(makeSnow,350);
-</script>
-</body>
-</html>
+  ['4th century','Early Christian celebrations','By the fourth century, December 25 was established as a date for celebrating the Nativity in the Western Christian tradition.'],
+  ['Middle Ages','Christmas customs develop','Religious services, feasting, music and community traditions became part of Christmas celebrations in many regions.'],
+  ['16th century','Christmas tree traditions','Decorated evergreen tree traditions developed in German-speaking regions of Europe.'],
+  ['18th–19th centuries','Christmas customs spread','Christmas trees and family celebrations became increasingly popular in Britain and other regions.'],
+  ['1843','Christmas card milestone','Henry Cole commissioned an early commercially produced Christmas card in Britain.'],
+  ['19th century','Santa Claus imagery evolves','Illustrations, stories and poems he
